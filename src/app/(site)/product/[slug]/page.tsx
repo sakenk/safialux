@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     p.meta_description ||
     truncate(
-      `${p.name} по цене ${formatPrice(p.price)}${p.in_stock ? ", в наличии" : ""}. ${p.description ?? ""} Оптовые цены, доставка по Казахстану, гарантия.`,
+      `${p.name} по цене ${formatPrice(p.price)}${p.in_stock ? ", в наличии" : ""}. ${p.description ?? ""} Опт от 10 шт., счёт для ТОО и ИП, доставка по Астане и Казахстану.`,
       160,
     );
   return pageMetadata({ title, description, path: `/product/${p.slug}`, image: p.images[0]?.url });
@@ -62,7 +62,7 @@ export default async function ProductPage({ params }: Props) {
         </ol>
       </nav>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
         <Gallery images={product.images} name={product.name} label={product.category?.name} />
 
         <div className="space-y-6">
@@ -95,7 +95,7 @@ export default async function ProductPage({ params }: Props) {
             {[
               ["Гарантия", "Официальная, до 5 лет"],
               ["Доставка", "По Астане бесплатно от 50 000 ₸"],
-              ["Самовывоз", "Через 2 часа, рынок «Шанхай»"],
+              ["Самовывоз", "Через 2 часа, две точки в Астане"],
             ].map(([t, d]) => (
               <li key={t} className="rounded-2xl border border-grout bg-porcelain px-4 py-3">
                 <p className="font-semibold">{t}</p>
@@ -106,7 +106,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
         <div className="space-y-10">
           {product.specs.length > 0 && (
             <section>
