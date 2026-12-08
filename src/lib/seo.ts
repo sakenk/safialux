@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE, absoluteUrl } from "./site";
-import { lowestPrice, sortedTiers } from "./pricing";
+import { formatPrice, lowestPrice, sortedTiers } from "./pricing";
 import type { ProductWithRelations } from "./types";
 
 export function pageMetadata({
@@ -49,6 +49,7 @@ export function localBusinessJsonLd() {
     image: absoluteUrl("/photos/interior.jpg"),
     telephone: SITE.phones[0].tel,
     email: SITE.email,
+    sameAs: [SITE.instagram],
     priceRange: "₸₸",
     currenciesAccepted: "KZT",
     address: {
@@ -120,7 +121,10 @@ export function productJsonLd(p: ProductWithRelations) {
     "@type": "Product",
     name: p.name,
     sku: p.sku ?? undefined,
-    description: p.meta_description || p.description || `${p.name} — купить в Астане в магазине ${SITE.name}.`,
+    description:
+      p.meta_description ||
+      p.description ||
+      `${p.name} — купить в Астане по цене ${formatPrice(p.price)} в магазине ${SITE.name}. В наличии, доставка по Казахстану.`,
     image: p.images.map((img) => (img.url.startsWith("http") ? img.url : absoluteUrl(img.url))),
     brand: p.brand ? { "@type": "Brand", name: p.brand.name } : undefined,
     category: p.category?.name,

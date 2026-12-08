@@ -5,8 +5,8 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: `Контакты: магазин сантехники в Астане | ${SITE.name}`,
-  description: `Магазин ${SITE.name}: ${SITE.address.city}, ${SITE.address.street}, ${SITE.address.detail}. Телефон ${SITE.phones[0].display}, ${SITE.hours.label.toLowerCase()}.`,
+  title: `Магазин сантехники в Астане: адрес, телефон, часы | ${SITE.name}`,
+  description: `Магазин ${SITE.name} в Астане: ${SITE.address.street} (рынок «Шанхай») и ${SITE.address2.street}. Телефон ${SITE.phones[0].display}, ${SITE.hours.label.toLowerCase()}.`,
   path: "/contacts",
 });
 

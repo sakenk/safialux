@@ -12,7 +12,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     title: params.q
       ? `Поиск «${params.q}» — каталог | ${SITE.name}`
       : `Каталог сантехники в Астане: цены, опт | ${SITE.name}`,
-    description: `Каталог сантехники ${SITE.name}: ванны, раковины, унитазы, смесители и инсталляции. Цены в тенге, оптовые скидки от 10 штук, доставка по Казахстану.`,
+    description: `Каталог сантехники ${SITE.name}: ванны, раковины, унитазы, смесители и инсталляции в Астане. Низкие цены в тенге, оптовые скидки от 10 штук, доставка по Казахстану.`,
     path: params.page > 1 && !params.hasFilters ? `/catalog?page=${params.page}` : "/catalog",
     noindex: params.hasFilters,
   });

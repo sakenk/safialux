@@ -55,6 +55,9 @@ export default async function Footer() {
           <a href={whatsappLink(`Здравствуйте! Пишу с сайта ${SITE.name}.`)} target="_blank" rel="noopener" className="inline-block text-[#4ade80] hover:underline">
             Написать в WhatsApp
           </a>
+          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="block text-white/60 hover:text-white">
+            Instagram
+          </a>
           <a href={`mailto:${SITE.email}`} className="block text-white/60 hover:text-white">{SITE.email}</a>
         </div>
       </div>
