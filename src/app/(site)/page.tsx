@@ -16,7 +16,7 @@ import { sortedTiers } from "@/lib/pricing";
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  title: `${SITE.name} — сантехника оптом и в розницу в Астане`,
+  title: `${SITE.name} — магазин сантехники в Астане: низкие цены, опт`,
   description: SITE.description,
   path: "/",
 });
