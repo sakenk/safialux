@@ -1,0 +1,150 @@
+diff --git a/src/app/(site)/catalog/[category]/page.tsx b/src/app/(site)/catalog/[category]/page.tsx
+index 31e477c..ecd6f3c 100644
+--- a/src/app/(site)/catalog/[category]/page.tsx
++++ b/src/app/(site)/catalog/[category]/page.tsx
+@@ -21,7 +21,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
+     title: category.seo_title || `${category.name} в Астане — купить${fromPrice} | ${SITE.name}`,
+     description:
+       category.seo_description ||
+-      `${category.name} в Астане${fromPrice}. ${category.description ?? ""} Оптовые цены от 10 штук, счёт для ТОО и ИП, доставка по Астане и Казахстану.`.trim(),
++      `${category.name} в Астане${fromPrice}: низкие цены, в наличии. ${category.description ?? ""} Оптовые цены от 10 штук, счёт для ТОО и ИП, доставка по Астане и Казахстану.`.trim(),
+     path:
+       query.page > 1 && !query.hasFilters ? `/catalog/${category.slug}?page=${query.page}` : `/catalog/${category.slug}`,
+     image: category.image_url,
+diff --git a/src/app/(site)/catalog/page.tsx b/src/app/(site)/catalog/page.tsx
+index 4c382f6..fad6ee6 100644
+--- a/src/app/(site)/catalog/page.tsx
++++ b/src/app/(site)/catalog/page.tsx
+@@ -12,7 +12,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
+     title: params.q
+       ? `Поиск «${params.q}» — каталог | ${SITE.name}`
+       : `Каталог сантехники в Астане: цены, опт | ${SITE.name}`,
+-    description: `Каталог сантехники ${SITE.name}: ванны, раковины, унитазы, смесители и инсталляции. Цены в тенге, оптовые скидки от 10 штук, доставка по Казахстану.`,
++    description: `Каталог сантехники ${SITE.name}: ванны, раковины, унитазы, смесители и инсталляции в Астане. Низкие цены в тенге, оптовые скидки от 10 штук, доставка по Казахстану.`,
+     path: params.page > 1 && !params.hasFilters ? `/catalog?page=${params.page}` : "/catalog",
+     noindex: params.hasFilters,
+   });
+diff --git a/src/app/(site)/contacts/page.tsx b/src/app/(site)/contacts/page.tsx
+index eb206ac..4d60a00 100644
+--- a/src/app/(site)/contacts/page.tsx
++++ b/src/app/(site)/contacts/page.tsx
+@@ -5,8 +5,8 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+ import { SITE } from "@/lib/site";
+ 
+ export const metadata = pageMetadata({
+-  title: `Контакты: магазин сантехники в Астане | ${SITE.name}`,
+-  description: `Магазин ${SITE.name}: ${SITE.address.city}, ${SITE.address.street}, ${SITE.address.detail}. Телефон ${SITE.phones[0].display}, ${SITE.hours.label.toLowerCase()}.`,
++  title: `Магазин сантехники в Астане: адрес, телефон, часы | ${SITE.name}`,
++  description: `Магазин ${SITE.name} в Астане: ${SITE.address.street} (рынок «Шанхай») и ${SITE.address2.street}. Телефон ${SITE.phones[0].display}, ${SITE.hours.label.toLowerCase()}.`,
+   path: "/contacts",
+ });
+ 
+diff --git a/src/app/(site)/page.tsx b/src/app/(site)/page.tsx
+index c91d8d3..925821e 100644
+--- a/src/app/(site)/page.tsx
++++ b/src/app/(site)/page.tsx
+@@ -16,7 +16,7 @@ import { sortedTiers } from "@/lib/pricing";
+ export const revalidate = 3600;
+ 
+ export const metadata = pageMetadata({
+-  title: `${SITE.name} — сантехника оптом и в розницу в Астане`,
++  title: `${SITE.name} — магазин сантехники в Астане: низкие цены, опт`,
+   description: SITE.description,
+   path: "/",
+ });
+diff --git a/src/components/layout/Footer.tsx b/src/components/layout/Footer.tsx
+index dee930a..43514f0 100644
+--- a/src/components/layout/Footer.tsx
++++ b/src/components/layout/Footer.tsx
+@@ -55,6 +55,9 @@ export default async function Footer() {
+           <a href={whatsappLink(`Здравствуйте! Пишу с сайта ${SITE.name}.`)} target="_blank" rel="noopener" className="inline-block text-[#4ade80] hover:underline">
+             Написать в WhatsApp
+           </a>
++          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="block text-white/60 hover:text-white">
++            Instagram
++          </a>
+           <a href={`mailto:${SITE.email}`} className="block text-white/60 hover:text-white">{SITE.email}</a>
+         </div>
+       </div>
+diff --git a/src/components/product/Gallery.tsx b/src/components/product/Gallery.tsx
+index c0123f6..723fe30 100644
+--- a/src/components/product/Gallery.tsx
++++ b/src/components/product/Gallery.tsx
+@@ -35,7 +35,7 @@ export default function Gallery({ images, name, label }: { images: ProductImage[
+   }
+ 
+   return (
+-    <div className="space-y-3">
++    <div className="min-w-0 space-y-3">
+       <button
+         type="button"
+         onClick={() => setZoom(true)}
+diff --git a/src/lib/content.ts b/src/lib/content.ts
+index a38f042..cd55a9c 100644
+--- a/src/lib/content.ts
++++ b/src/lib/content.ts
+@@ -63,6 +63,18 @@ export const FAQ = [
+     q: "Работаете ли вы с застройщиками и тендерами?",
+     a: "Да. Для заказов от 10 штук одной позиции действуют оптовые цены, выставляем счёт для ИП и ТОО, доставляем на объект. Отправьте спецификацию — подготовим коммерческое предложение в течение 24 часов.",
+   },
++  {
++    q: "Где в Астане купить сантехнику недорого?",
++    a: "В магазине SafiaLux на рынке «Шанхай» (ул. Алаш 34/6а) и на Шары Жиенкуловой, 14/9. Цены на сайте фиксированные и в тенге. Заказать можно онлайн с доставкой по Астане и Казахстану.",
++  },
++  {
++    q: "Есть ли оптовые цены на сантехнику?",
++    a: "Да. От 10 штук одной позиции цена за штуку ниже, от 50 штук — ещё ниже; ступени видны в карточке товара. Для ИП и ТОО выставляем счёт.",
++  },
++  {
++    q: "Какой график работы магазина?",
++    a: "Ежедневно с 9:00 до 18:00. Заказы на сайте принимаем в любое время, обработаем в рабочие часы.",
++  },
+   {
+     q: "Как выбрать подходящую сантехнику?",
+     a: "Консультанты подберут товар по параметрам и бюджету. Можем прислать фото товаров «вживую» из нашего магазина.",
+diff --git a/src/lib/seo.ts b/src/lib/seo.ts
+index ffcdc8b..d386205 100644
+--- a/src/lib/seo.ts
++++ b/src/lib/seo.ts
+@@ -1,6 +1,6 @@
+ import type { Metadata } from "next";
+ import { SITE, absoluteUrl } from "./site";
+-import { lowestPrice, sortedTiers } from "./pricing";
++import { formatPrice, lowestPrice, sortedTiers } from "./pricing";
+ import type { ProductWithRelations } from "./types";
+ 
+ export function pageMetadata({
+@@ -49,6 +49,7 @@ export function localBusinessJsonLd() {
+     image: absoluteUrl("/photos/interior.jpg"),
+     telephone: SITE.phones[0].tel,
+     email: SITE.email,
++    sameAs: [SITE.instagram],
+     priceRange: "₸₸",
+     currenciesAccepted: "KZT",
+     address: {
+@@ -120,7 +121,10 @@ export function productJsonLd(p: ProductWithRelations) {
+     "@type": "Product",
+     name: p.name,
+     sku: p.sku ?? undefined,
+-    description: p.meta_description || p.description || `${p.name} — купить в Астане в магазине ${SITE.name}.`,
++    description:
++      p.meta_description ||
++      p.description ||
++      `${p.name} — купить в Астане по цене ${formatPrice(p.price)} в магазине ${SITE.name}. В наличии, доставка по Казахстану.`,
+     image: p.images.map((img) => (img.url.startsWith("http") ? img.url : absoluteUrl(img.url))),
+     brand: p.brand ? { "@type": "Brand", name: p.brand.name } : undefined,
+     category: p.category?.name,
+diff --git a/src/lib/site.ts b/src/lib/site.ts
+index d9b40fb..6d2f8dd 100644
+--- a/src/lib/site.ts
++++ b/src/lib/site.ts
+@@ -5,7 +5,8 @@ export const SITE = {
+   city: "Астана",
+   slogan: "Унитазы и сантехника для вашего дома",
+   description:
+-    "Сантехника оптом и в розницу в Астане: унитазы, ванны, раковины, смесители, инсталляции. Опт от 10 шт., счёт для ТОО и ИП, доставка по Казахстану. ☎ +7 707 444-72-71",
++    "Магазин сантехники в Астане: унитазы, ванны, раковины, смесители, инсталляции. Низкие цены, опт от 10 шт., доставка по РК. ул. Алаш 34/6а. ☎ +7 707 444-72-71",
++  instagram: "https://www.instagram.com/safia_lux_zolotoi_unitaz",
+   ogImage: "/photos/interior.jpg",
+   phones: [
+     { display: "+7 (707) 444-72-71", tel: "+77074447271" },
