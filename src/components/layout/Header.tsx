@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCategories } from "@/lib/data";
 import { SITE } from "@/lib/site";
-import { IconPhone, IconSearch } from "@/components/icons";
+import { IconSearch, IconWhatsApp } from "@/components/icons";
 import CartButton from "./CartButton";
 import MobileSearch from "./MobileSearch";
 import NavLinks from "./NavLinks";
@@ -45,17 +45,29 @@ export default async function Header() {
         </form>
 
         <div className="ml-auto flex items-center gap-2 md:gap-4">
-          <a href={`tel:${SITE.phones[0].tel}`} className="hidden items-center gap-2 lg:flex">
-            <span className="grid size-10 place-items-center rounded-full bg-cobalt-wash text-cobalt">
-              <IconPhone width={18} height={18} />
-            </span>
-            <span className="leading-tight">
+          <div className="hidden items-center gap-2 lg:flex">
+            <a
+              href={`https://wa.me/${SITE.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Написать в WhatsApp"
+              className="grid size-10 place-items-center rounded-full bg-[#1fae5b] text-white transition-colors hover:bg-[#178a48]"
+            >
+              <IconWhatsApp width={22} height={22} />
+            </a>
+            <a href={`tel:${SITE.phones[0].tel}`} className="leading-tight">
               <span className="block font-semibold">{SITE.phones[0].display}</span>
               <span className="block text-xs text-chrome">Звонок и WhatsApp</span>
-            </span>
-          </a>
-          <a href={`tel:${SITE.phones[0].tel}`} className="grid size-11 place-items-center rounded-full border border-grout lg:hidden" aria-label="Позвонить">
-            <IconPhone width={18} height={18} />
+            </a>
+          </div>
+          <a
+            href={`https://wa.me/${SITE.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="grid size-11 place-items-center rounded-full bg-[#1fae5b] text-white lg:hidden"
+            aria-label="Написать в WhatsApp"
+          >
+            <IconWhatsApp width={24} height={24} />
           </a>
           <CartButton />
         </div>
