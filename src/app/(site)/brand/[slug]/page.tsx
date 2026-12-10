@@ -14,10 +14,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   if (!brand) return {};
   const query = parseCatalogParams(await searchParams);
   return pageMetadata({
-    title: brand.seo_title || `${brand.name} в Астане — купить, опт и розница | ${SITE.name}`,
+    title: brand.seo_title || `${SITE.name} — ${brand.name} в Астане: купить, опт и розница`,
     description:
       brand.seo_description ||
-      `Купить сантехнику ${brand.name} в Астане: наличие, цены в тенге, оптовые скидки от 10 штук, счёт для ТОО и ИП, доставка по Астане и Казахстану.`,
+      `☎ +7 707 444-72-71. Купить сантехнику ${brand.name} в Астане: наличие, цены в тенге, оптовые скидки от 10 штук, счёт для ТОО и ИП, доставка по Астане и Казахстану.`,
     path: `/brand/${brand.slug}`,
     image: brand.logo_url,
     noindex: query.hasFilters,

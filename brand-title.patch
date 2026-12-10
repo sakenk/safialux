@@ -1,0 +1,30 @@
+diff --git a/src/app/(site)/brand/[slug]/page.tsx b/src/app/(site)/brand/[slug]/page.tsx
+index 17fb1ba..6efd4f7 100644
+--- a/src/app/(site)/brand/[slug]/page.tsx
++++ b/src/app/(site)/brand/[slug]/page.tsx
+@@ -14,10 +14,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
+   if (!brand) return {};
+   const query = parseCatalogParams(await searchParams);
+   return pageMetadata({
+-    title: brand.seo_title || `${brand.name} в Астане — купить, опт и розница | ${SITE.name}`,
++    title: brand.seo_title || `${SITE.name} — ${brand.name} в Астане: купить, опт и розница`,
+     description:
+       brand.seo_description ||
+-      `Купить сантехнику ${brand.name} в Астане: наличие, цены в тенге, оптовые скидки от 10 штук, счёт для ТОО и ИП, доставка по Астане и Казахстану.`,
++      `☎ +7 707 444-72-71. Купить сантехнику ${brand.name} в Астане: наличие, цены в тенге, оптовые скидки от 10 штук, счёт для ТОО и ИП, доставка по Астане и Казахстану.`,
+     path: `/brand/${brand.slug}`,
+     image: brand.logo_url,
+     noindex: query.hasFilters,
+diff --git a/src/lib/site.ts b/src/lib/site.ts
+index 6d2f8dd..a9c4f14 100644
+--- a/src/lib/site.ts
++++ b/src/lib/site.ts
+@@ -5,7 +5,7 @@ export const SITE = {
+   city: "Астана",
+   slogan: "Унитазы и сантехника для вашего дома",
+   description:
+-    "Магазин сантехники в Астане: унитазы, ванны, раковины, смесители, инсталляции. Низкие цены, опт от 10 шт., доставка по РК. ул. Алаш 34/6а. ☎ +7 707 444-72-71",
++    "Сантехника оптом и в розницу в Астане. ☎ +7 707 444-72-71; +7 705 631-09-30. Унитазы, ванны, раковины, смесители, инсталляции. Низкие цены, опт от 10 шт., доставка по РК. ул. Алаш 34/6а",
+   instagram: "https://www.instagram.com/safia_lux_zolotoi_unitaz",
+   ogImage: "/photos/interior.jpg",
+   phones: [
