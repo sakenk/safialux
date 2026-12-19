@@ -108,6 +108,10 @@ export default function BuyBox({
       <a href={whatsappLink(askText)} target="_blank" rel="noopener" className="btn btn-ghost mt-2 w-full">
         <IconWhatsApp className="text-[#1fae5b]" /> Спросить в WhatsApp
       </a>
+      <ul className="mt-4 space-y-1.5 rounded-2xl bg-glaze p-4 text-sm text-ink-soft">
+        <li><span className="font-semibold text-ink">Рассрочка 0%</span> · Kaspi, карта, наличные, счёт для ТОО и ИП</li>
+        <li><span className="font-semibold text-ink">Бесплатная доставка</span> по Астане от 50&nbsp;000&nbsp;₸ · самовывоз через 2 часа</li>
+      </ul>
       <p className="mt-4 text-center text-xs text-chrome">
         Без регистрации · подтвердим заказ по телефону · {SITE.hours.label}
       </p>
