@@ -7,8 +7,8 @@ export const HERO = {
 };
 
 export const TRUST_POINTS = [
-  { value: "до 5 лет", label: "официальная гарантия" },
-  { value: "от 1 дня", label: "доставка по Казахстану" },
+  { value: "0%", label: "рассрочка, Kaspi, карта" },
+  { value: "0 ₸", label: "доставка по Астане от 50\u00a0000\u00a0₸" },
   { value: "от 10 шт", label: "оптовые цены" },
 ];
 
